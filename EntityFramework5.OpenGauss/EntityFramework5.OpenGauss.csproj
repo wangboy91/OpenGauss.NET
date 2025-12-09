@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>EntityFramework5.OpenGauss</AssemblyName>
+    <RootNamespace>OpenGauss.NET</RootNamespace>
+    <Description>Entity Framework 6 provider for OpenGauss.NET.</Description>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.4.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenGauss.NET\OpenGauss.NET.csproj" />
+  </ItemGroup>
+</Project>

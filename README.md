@@ -73,3 +73,24 @@ while (await reader.ReadAsync())
     Console.WriteLine(reader.GetString(0));
 }
 ```
+
+## Entity Framework 6 支持
+
+项目新增了 `EntityFramework5.OpenGauss` 适配层，便于在 EF6 中直接使用 `OpenGaussConnection` 与 `OpenGaussFactory`。
+
+```csharp
+// 在应用启动时确保 EF 能发现提供程序配置
+DbConfiguration.SetConfiguration(new OpenGaussConfiguration());
+
+public class DemoContext : DbContext
+{
+    public DemoContext() : base("name=opengauss")
+    {
+    }
+
+    public DbSet<UserInfo> Users { get; set; }
+}
+
+// 在 app.config/ web.config 中配置连接字符串
+// <add name="opengauss" providerName="OpenGauss" connectionString="Server=..." />
+```
